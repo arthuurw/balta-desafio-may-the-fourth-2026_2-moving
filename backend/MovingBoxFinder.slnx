@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MovingBoxFinder.Api.Tests/MovingBoxFinder.Api.Tests.csproj" />
+  <Project Path="MovingBoxFinder.Api/MovingBoxFinder.Api.csproj" />
+</Solution>

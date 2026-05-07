@@ -1,158 +1,203 @@
 ---
-name: Cosmic Culinary Interface
+name: Moving Box Finder
 colors:
-  surface: '#121315'
-  surface-dim: '#121315'
-  surface-bright: '#38393b'
-  surface-container-lowest: '#0d0e10'
-  surface-container-low: '#1a1c1e'
-  surface-container: '#1f2022'
-  surface-container-high: '#292a2c'
-  surface-container-highest: '#343537'
-  on-surface: '#e3e2e4'
-  on-surface-variant: '#c3c6ce'
-  inverse-surface: '#e3e2e4'
-  inverse-on-surface: '#2f3032'
-  outline: '#8d9198'
-  outline-variant: '#43474d'
-  surface-tint: '#b0c9ea'
-  primary: '#b0c9ea'
-  on-primary: '#18324c'
-  primary-container: '#0f2a44'
-  on-primary-container: '#7992b1'
-  inverse-primary: '#48607d'
-  secondary: '#dac49c'
-  on-secondary: '#3c2e12'
-  secondary-container: '#544526'
-  on-secondary-container: '#c8b38b'
-  tertiary: '#84dd15'
-  on-tertiary: '#1c3700'
-  tertiary-container: '#172e00'
-  on-tertiary-container: '#5da000'
-  error: '#ffb4ab'
-  on-error: '#690005'
-  error-container: '#93000a'
-  on-error-container: '#ffdad6'
-  primary-fixed: '#d1e4ff'
-  primary-fixed-dim: '#b0c9ea'
-  on-primary-fixed: '#001d36'
-  on-primary-fixed-variant: '#304864'
-  secondary-fixed: '#f7e0b6'
-  secondary-fixed-dim: '#dac49c'
-  on-secondary-fixed: '#251a02'
-  on-secondary-fixed-variant: '#544526'
-  tertiary-fixed: '#9ffa3a'
-  tertiary-fixed-dim: '#84dd15'
-  on-tertiary-fixed: '#0e2000'
-  on-tertiary-fixed-variant: '#2c5000'
-  background: '#121315'
-  on-background: '#e3e2e4'
-  surface-variant: '#343537'
+  bg-base:    '#07090f'
+  bg-surface: '#0d1117'
+  bg-raised:  '#111827'
+  bg-overlay: '#161d2e'
+  border-dim:     '#1a2235'
+  border-default: '#243044'
+  text-primary:   '#e2e8f0'
+  text-secondary: '#94a3b8'
+  text-muted:     '#4b5563'
+  blue:   '#3b82f6'
+  green:  '#22c55e'
+  amber:  '#f59e0b'
+  purple: '#7c3aed'
+  red:    '#ef4444'
+  confidence-alta-border:  'rgba(34,197,94,0.3)'
+  confidence-alta-bg:      'rgba(34,197,94,0.04)'
+  confidence-alta-badge:   'rgba(34,197,94,0.12)'
+  confidence-média-border: 'rgba(245,158,11,0.3)'
+  confidence-média-bg:     'rgba(245,158,11,0.04)'
+  confidence-média-badge:  'rgba(245,158,11,0.12)'
+  confidence-baixa-border: 'rgba(99,102,241,0.3)'
+  confidence-baixa-bg:     'rgba(99,102,241,0.04)'
+  confidence-baixa-badge:  'rgba(99,102,241,0.12)'
 typography:
-  h1:
-    fontFamily: Space Grotesk
-    fontSize: 48px
+  heading:
+    fontFamily: Inter
     fontWeight: '700'
-    lineHeight: '1.1'
-    letterSpacing: 0.05em
-  h2:
-    fontFamily: Space Grotesk
-    fontSize: 32px
-    fontWeight: '600'
+    letterSpacing: '-0.01em'
     lineHeight: '1.2'
-    letterSpacing: 0.03em
-  h3:
-    fontFamily: Space Grotesk
-    fontSize: 24px
-    fontWeight: '600'
-    lineHeight: '1.2'
-    letterSpacing: 0.02em
-  body-lg:
-    fontFamily: Manrope
-    fontSize: 18px
-    fontWeight: '400'
-    lineHeight: '1.6'
-    letterSpacing: 0px
-  body-md:
-    fontFamily: Manrope
-    fontSize: 16px
+  body:
+    fontFamily: Inter
     fontWeight: '400'
     lineHeight: '1.5'
-    letterSpacing: 0px
-  label-caps:
-    fontFamily: Space Grotesk
-    fontSize: 12px
-    fontWeight: '700'
-    lineHeight: '1.0'
-    letterSpacing: 0.15em
-  stats-num:
-    fontFamily: Space Grotesk
-    fontSize: 20px
-    fontWeight: '500'
-    lineHeight: '1.0'
-    letterSpacing: 0.02em
+  mono:
+    fontFamily: JetBrains Mono
+    fontWeight: '500..700'
+    usage: 'números de caixa, prefixo /, campos numéricos'
 spacing:
   base: 8px
-  xs: 4px
-  sm: 12px
-  md: 24px
-  lg: 48px
-  xl: 64px
-  panel-gap: 2px
+  xs:  4px
+  sm:  8px
+  md:  16px
+  lg:  24px
+  xl:  28px
+  2xl: 32px
+radii:
+  sm:   10px
+  md:   12px
+  lg:   16px
+  pill: 9999px
 ---
 
 ## Brand & Style
 
-This design system establishes a "NASA-punk" aesthetic—a fusion of high-precision aerospace technology and approachable culinary planning. The personality is authoritative and technical yet infused with the wonder of space exploration. It prioritizes a high-utility, cockpit-like experience where meal preparation is treated as mission-critical data.
+Moving Box Finder adota estética **utilitária dark-glass**: fundos profundos quase pretos com tint azul, surfaces levemente elevadas por camadas de `bg-raised` / `bg-overlay`, e acentos de cor exclusivamente em elementos interativos e indicadores de estado. Sem ornamento. Hierarquia por densidade de cor, não por sombra.
 
-The visual style utilizes a **Tactile Sci-Fi** approach. It combines sharp, angular "tech panels" for structural data with soft, badge-like circular elements for celebratory actions and status indicators. The interface features isometric vector illustrations with medium-weight strokes and subtle grain textures to provide a physical, "lived-in" feel to the digital environment.
+Personalidade: técnica e confiável — como um painel de inventário profissional, não um app de consumo.
+
+---
+
+## Background System
+
+Gradiente radial duplo sobre `bg-base: #07090f`:
+
+- **Topo:** `radial-gradient(ellipse 90% 55% at 50% -10%, rgba(59,130,246,0.09), transparent 65%)` — glow azul difuso acima do conteúdo
+- **Rodapé direito:** `radial-gradient(ellipse 45% 35% at 85% 85%, rgba(34,197,94,0.04), transparent 55%)` — toque verde sutil no canto
+
+Esses gradientes são estáticos e não animados. Dão profundidade sem custo visual.
+
+---
+
+## Surface Layers
+
+Quatro camadas de superfície em ordem crescente de elevação:
+
+| Token | Hex | Uso |
+|---|---|---|
+| `--bg-base` | `#07090f` | fundo global (`body`) |
+| `--bg-surface` | `#0d1117` | reservado / não usado atualmente |
+| `--bg-raised` | `#111827` | sidebar, painel principal, tab group |
+| `--bg-overlay` | `#161d2e` | cards de box, inputs, tab inativa |
+
+Bordas em `--border-dim: #1a2235` (separação entre superfícies do mesmo nível) e `--border-default: #243044` (inputs, cards interativos).
+
+---
 
 ## Colors
 
-The palette is anchored by deep galactic blues, providing a high-contrast foundation for technical data. **Space Blue** serves as the primary atmospheric layer, while **Deep Dark Blue** creates depth in recessed containers and shadows. 
+**Blue `#3b82f6`** — cor primária. Botão de registro, links, número da caixa na sidebar, barra de pesquisa (`/`), glow do header. Gradiente: `#1d4ed8 → #3b82f6`.
 
-**Gold/Beige** is the primary functional color, used for structural borders and high-priority typography to evoke vintage star charts. **Tech Red** is reserved for critical actions and navigational alerts, while **Neon Green** signifies "Energy" and successful status updates. **Soft White** is used sparingly for highlights and simulated stellar backgrounds.
+**Purple/Indigo `#7c3aed`** — ação de busca. Diferencia visualmente "registrar" (azul) de "buscar" (roxo). Gradiente: `#4f46e5 → #7c3aed`.
+
+**Green `#22c55e`** — sucesso. Itens extraídos após registro, match de confiança alta.
+
+**Amber `#f59e0b`** — atenção. Match de confiança média.
+
+**Indigo `#6366f1`** — informativo. Match de confiança baixa.
+
+**Red `#ef4444`** — erro. Erros de API, falhas de comunicação.
+
+Cor nunca é apenas decorativa — cada cor carrega significado semântico único.
+
+---
 
 ## Typography
 
-This design system uses a dual-font strategy to balance technical precision with readability. **Space Grotesk** is used for all headers, labels, and numeric data; it should always be set with open tracking (letter-spacing) to mimic radar readouts and aerospace HUDs. Headers should be primarily all-caps.
+**Inter** para todo texto de interface — carregada via Google Fonts com `opsz` variable axis. `font-smoothing: antialiased` global.
 
-**Manrope** serves as the secondary typeface for body copy and long-form recipe instructions. It provides a humanistic touch that balances the rigid geometry of the headers, ensuring that complex ingredient lists and preparation steps remain legible during high-activity kitchen tasks.
+**JetBrains Mono** para dados técnicos:
+- Números de caixa na sidebar (`#3`, `#7`)
+- Número da caixa nos resultados de busca (`#3` em 22px bold)
+- Prefixo `/` no campo de busca
+- Input numérico de número de caixa no formulário
 
-## Layout & Spacing
+Cabeçalhos com `letter-spacing: -0.01em` — tight, moderno.
+Labels de campo em `11px / uppercase / letter-spacing: 0.09em` — muda de register para muted.
 
-The layout follows a **Fixed Tech-Grid** philosophy. Primary content is housed within rigid, structural panels that resemble modular spaceship components. A strict 8px rhythm governs all internal padding.
+---
 
-Layouts should favor a "Dashboard" view rather than a scrolling feed. Content blocks are separated by narrow 2px "panel gaps" that reveal the underlying starry background, creating the illusion of a floating interface. Use isometric perspectives for featured meal cards to break the 2D plane and add a sense of physical hardware.
+## Header
 
-## Elevation & Depth
+Sticky com `backdrop-filter: blur(12px)` e `background: rgba(7,9,15,0.8)` — efeito vidro ao rolar. Borda inferior `--border-dim`.
 
-Hierarchy is established through **Tonal Layers** and **Bold Outlines** rather than traditional shadows. 
-- **Level 0 (Background):** The primary Space Blue gradient with a subtle grain texture and sparse "star" particles.
-- **Level 1 (Panels):** Deep Dark Blue surfaces with 1px solid Gold/Beige borders.
-- **Level 2 (HUD Overlays):** Semi-transparent (80% opacity) versions of Space Blue with frosted glass blurs and Neon Green accents to indicate active selection.
-- **Level 3 (Interaction):** Elements "pop" using Tech Red or Neon Green glows (outer-glow effects) instead of drop shadows to simulate illuminated controls.
+Logo mark: quadrado 34×34px, `border-radius: 9px`, gradiente azul `#1d4ed8 → #3b82f6`, `box-shadow: 0 0 12px rgba(59,130,246,0.35)`.
 
-## Shapes
+---
 
-This design system utilizes a contrast of "Hard Tech" and "Organic Badge" shapes. 
-- **Panels & Containers:** Use sharp, 0px corners. For primary navigation containers, apply a 45-degree "chamfer" or "clipped corner" effect (12px) to the top-right and bottom-left corners.
-- **Badges & Status Icons:** Use pill-shaped or circular radii to differentiate them from the structural UI. 
-- **Illustrations:** Characters and food items should feature medium-weight outlines and wavy, badge-style container frames to maintain the "cartoon-tech" charm.
+## Layout
+
+Duas colunas em desktop:
+- **Sidebar** `230px` fixo — sticky (`top: 88px`), scroll interno, lista de caixas
+- **Main** `flex: 1` — tab group + painel principal
+
+Padding de container: `28px 32px`. Max-width: `1140px` centrado.
+
+---
 
 ## Components
 
-### Buttons
-Primary actions use **Tech Red** with sharp corners and all-caps **Space Grotesk** text. Secondary actions use the **Gold/Beige** border-only "ghost" style. All buttons should have a subtle inner-glow on hover.
+### Tab Group
 
-### Badges & Chips
-Status indicators (e.g., "High Protein," "Fuel Low") are rendered as circular or wavy-bordered badges. Use **Neon Green** for positive energy states and **Tech Red** for depletion or warnings.
+Pill container com `background: --bg-raised`, `border: --border-dim`, `border-radius: 12px`, `padding: 4px`.
 
-### Data Panels (Cards)
-Meal cards must be isometric. They feature a 1px Gold border and a header strip in a darker shade of Blue. Key metrics (Calories, Prep Time) should be displayed in the **Label-Caps** typography style at the bottom of the card.
+Tab ativa: `background: --bg-overlay`, `border: 1px solid --border-default`, `font-weight: 600`, `box-shadow: 0 1px 4px rgba(0,0,0,0.3)`.
 
-### Input Fields
-Inputs are recessed containers using the **Deep Dark Blue** color. The cursor and focus state should utilize a "blinking" Neon Green block to reinforce the retro-tech terminal aesthetic.
+Tab inativa: `background: transparent`, `color: --text-muted`.
 
-### Progress Bars
-Energy and nutrient tracking use segmented bars (divided into blocks) rather than continuous fills, evoking 8-bit power meters.
+### Inputs
+
+`background: --bg-overlay`, `border: --border-default`, `border-radius: 10px`, `padding: 10px 14px`.
+
+Focus: `box-shadow: 0 0 0 2px rgba(59,130,246,0.4)`, `border-color: --blue`.
+
+Campo de busca: altura `48px`, borda-esquerda separada com `/` em monospace 20px bold azul.
+
+### Botões
+
+**Primário (registrar):** gradiente `#1d4ed8 → #3b82f6`, `box-shadow: 0 0 16px rgba(59,130,246,0.25)`, `border-radius: 10px`.
+
+**Primário (buscar):** gradiente `#4f46e5 → #7c3aed`, `box-shadow: 0 0 16px rgba(124,58,237,0.25)`, `border-radius: 12px`.
+
+**Disabled:** `background: --bg-overlay`, `color: --text-muted`, sem glow, `opacity: 0.5`.
+
+`button:active`: `transform: scale(0.98)` global.
+
+### Sidebar — Cards de Caixa
+
+`border-left: 3px solid #1d4ed8` — acento azul escuro. Hover: `border-left-color: #3b82f6`.
+
+Número em JetBrains Mono 13px bold `#60a5fa`. Badge de contagem pequeno em `--bg-raised`.
+
+### Resultado de Busca — Cards por Confiança
+
+Cada card recebe `border`, `background` e `badge` de cor derivados do nível de confiança:
+
+| Confiança | Border | Background | Badge dot |
+|---|---|---|---|
+| `alta` | `rgba(34,197,94,0.3)` | `rgba(34,197,94,0.04)` | `#22c55e` |
+| `média` | `rgba(245,158,11,0.3)` | `rgba(245,158,11,0.04)` | `#f59e0b` |
+| `baixa` | `rgba(99,102,241,0.3)` | `rgba(99,102,241,0.04)` | `#6366f1` |
+
+Badge: dot circular 6×6px + label uppercase `11px / letter-spacing: 0.07em`.
+
+Contexto separado por `border-top` da mesma cor do card, texto `12px italic --text-muted`.
+
+### Estados de Feedback
+
+**Sucesso (registro):** `background: rgba(34,197,94,0.06)`, `border: rgba(34,197,94,0.2)`. Itens em pills verdes.
+
+**Erro:** `background: rgba(239,68,68,0.07)`, `border: rgba(239,68,68,0.25)`, `color: #fca5a5`.
+
+**Not found:** panel centralizado com ícone opaco 30%, título + subtítulo.
+
+**Empty state (sidebar):** ícone opaco 30%, texto explicativo 12px.
+
+---
+
+## Scrollbar
+
+`width: 5px`, thumb `--border-default`, `border-radius: 99px`, track transparente. Discreta, não remove contexto visual.
